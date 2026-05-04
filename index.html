@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="lt">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>A2 drono teorijos pasiruošimas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="Į pradžią">
+        <span class="brand__mark">A2</span>
+        <span>
+          <strong>DronePrep LT</strong>
+          <small>TKA teorijos treniruoklis</small>
+        </span>
+      </a>
+      <nav class="topbar__nav" aria-label="Pagrindinė navigacija">
+        <a href="#examView">Egzaminas</a>
+        <a href="#learningView">Mokymasis</a>
+        <a href="#sources">Šaltiniai</a>
+      </nav>
+      <button class="button button--ghost topbar__button" id="topStartExam" type="button">Pradėti testą</button>
+    </header>
+
+    <main class="shell">
+      <section class="hero" id="top">
+        <div class="hero__copy">
+          <p class="eyebrow">Lietuvos A2 atviroji pakategorė</p>
+          <h1>Aiškus pasiruošimas A2 teorijos egzaminui.</h1>
+          <p class="lede">
+            30 klausimų pagal TKA struktūrą: po 10 iš meteorologijos, skrydžio naudojant UAS
+            vykdymo ir antžeminės rizikos mažinimo. Išlaikymui reikia bent 75 %, tai yra
+            23 teisingų atsakymų iš 30.
+          </p>
+          <div class="hero__actions">
+            <button class="button button--primary" id="startExam">Pradėti egzaminą</button>
+            <button class="button button--ghost" id="startLearning">Mokytis klausimus</button>
+          </div>
+        </div>
+        <aside class="hero__panel">
+          <div class="metric-card">
+            <span class="metric" id="bankCount">222</span>
+            <span class="metric-label">klausimai banke</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric">30</span>
+            <span class="metric-label">klausimų teste</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric">75%</span>
+            <span class="metric-label">minimali riba</span>
+          </div>
+        </aside>
+      </section>
+
+      <section class="exam-map" aria-label="A2 egzamino dalykų paskirstymas">
+        <article class="map-card map-card--meteorology">
+          <span class="map-card__count">10</span>
+          <h2>Meteorologija</h2>
+          <p>Vėjas, gūsiai, matomumas, temperatūra, oro tankis ir prognozių vertinimas.</p>
+        </article>
+        <article class="map-card map-card--flight">
+          <span class="map-card__count">10</span>
+          <h2>Skrydžio naudojant UAS vykdymas</h2>
+          <p>Masė, CG, baterijos, RTH, C2 ryšys, automatiniai režimai ir UAS našumas.</p>
+        </article>
+        <article class="map-card map-card--risk">
+          <span class="map-card__count">10</span>
+          <h2>Antžeminės rizikos mažinimas</h2>
+          <p>1:1 taisyklė, 30 m / 5 m atstumai, zonos atskyrimas ir neįtraukti asmenys.</p>
+        </article>
+      </section>
+
+      <section class="source-strip" id="sources" aria-label="Šaltiniai">
+        <span>Remtasi oficialiais šaltiniais:</span>
+        <a href="https://eur-lex.europa.eu/eli/reg_impl/2019/947/2025-05-01/eng" target="_blank" rel="noreferrer">Reglamentas (ES) 2019/947</a>
+        <a href="https://eur-lex.europa.eu/eli/reg_del/2019/945/2025-06-24/eng" target="_blank" rel="noreferrer">Reglamentas (ES) 2019/945</a>
+        <a href="https://www.easa.europa.eu/en/the-agency/faqs/training-requirements-open-category" target="_blank" rel="noreferrer">EASA mokymo DUK</a>
+        <a href="https://ltsa.lrv.lt/lt/veiklos-sritys/oro-transportas-1/bepilociai-orlaiviai/" target="_blank" rel="noreferrer">LTSA / TKA gairės</a>
+      </section>
+
+      <section class="dashboard">
+        <article class="card">
+          <h2>Kaip veikia egzaminas</h2>
+          <p>
+            Kiekvienas bandymas paima 30 skirtingų sąvokų pagal oficialų 10/10/10 A2
+            dalykų paskirstymą. Atsakymai maišomi, o po pateikimo gausite paaiškinimus
+            ir šaltinio žymą.
+          </p>
+        </article>
+        <article class="card">
+          <h2>Temos</h2>
+          <div class="chips" id="topicChips"></div>
+        </article>
+        <article class="card">
+          <h2>Progresas</h2>
+          <p id="progressSummary">Dar nėra išsaugotų bandymų.</p>
+          <button class="link-button" id="clearProgress">Išvalyti progresą</button>
+        </article>
+      </section>
+
+      <section class="workspace" id="examView" hidden>
+        <div class="toolbar">
+          <div>
+            <p class="eyebrow">Egzamino režimas</p>
+            <h2 id="examTitle">A2 bandomasis egzaminas</h2>
+          </div>
+          <div class="toolbar__meta">
+            <span id="answeredCount">0 / 30 atsakyta</span>
+            <button class="button button--ghost" id="newExam">Naujas variantas</button>
+          </div>
+        </div>
+        <form id="examForm" class="question-stack"></form>
+        <div class="sticky-submit">
+          <button class="button button--primary" id="submitExam" type="button">Pateikti atsakymus</button>
+          <button class="button button--ghost" id="reviewMissed" type="button" hidden>Peržiūrėti klaidas mokymosi režime</button>
+        </div>
+      </section>
+
+      <section class="workspace" id="learningView" hidden>
+        <div class="toolbar">
+          <div>
+            <p class="eyebrow">Mokymosi režimas</p>
+            <h2>Klausimų bankas</h2>
+          </div>
+          <label class="select-label">
+            Tema
+            <select id="topicFilter"></select>
+          </label>
+        </div>
+        <div class="learning-grid" id="learningGrid"></div>
+      </section>
+    </main>
+
+    <template id="questionTemplate">
+      <article class="question-card">
+        <div class="question-card__head">
+          <span class="pill"></span>
+          <span class="source"></span>
+        </div>
+        <h3></h3>
+        <div class="options"></div>
+        <p class="explanation"></p>
+      </article>
+    </template>
+
+    <script src="questions.js"></script>
+    <script src="hardQuestions.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
